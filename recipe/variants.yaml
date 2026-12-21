@@ -8,3 +8,19 @@ c_compiler:
   - if: not unix and arm64
     then:
       - zig
+
+# conda-forge lint: set c_compiler_version wherever c_compiler is overridden
+c_compiler_version:
+  - if: not unix and x86_64
+    then:
+      - "2022"
+      - "15"
+  - if: not unix and arm64
+    then:
+      - "0.17"
+
+# rattler-build rejects if: items inside zip_keys; the zip is harmless on unix
+# where c_compiler and c_compiler_version each have a single value.
+zip_keys:
+  - - c_compiler
+    - c_compiler_version
