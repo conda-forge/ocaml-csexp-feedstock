@@ -1,6 +1,6 @@
 context:
-  version: "1.5.2"
-  build_number: 5
+  version: "1.6.0"
+  build_number: 0
 
   # ocaml_win-64 ships gcc_* and vs_* at the same version/build; name the track.
   c_toolchain: ${{ "" if unix else c_compiler ~ "_*" }}
@@ -16,7 +16,7 @@ package:
 
 source:
   url: https://github.com/ocaml-dune/csexp/releases/download/${{ version }}/csexp-${{ version }}.tbz
-  sha256: 1a14dd04bb4379a41990248550628c77913a9c07f3c35c1370b6960e697787ff
+  sha256: 83cd85f3af9d37d2da68205cf5ead34f347ce4518cc50705913fa844b24502a5
 
 build:
   number: ${{ build_number }}
